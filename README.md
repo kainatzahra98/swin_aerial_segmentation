@@ -16,8 +16,17 @@ The model used is `openmmlab/upernet-swin-base` from Hugging Face Transformers. 
 - **Segmentation Head**: UPerNet
 - **Pre-training**: ADE20K dataset
 
-### Limitations on Aerial Imagery
-Because the ADE20K dataset is based on ground-level photos rather than aerial/drone shots, the model accurately classifies broad semantic categories (like water and vegetation) but tends to lump various hardscapes (wood decking, stone tiles, gravel) into a generic "pavement" or "floor" class from a top-down perspective. For highly accurate mapping of specific surface materials, the Swin backbone should be fine-tuned on dedicated aerial datasets such as ISPRS Potsdam/Vaihingen, LoveDA, or iSAID.
+## Experimentation & Findings (Out-of-Domain Testing)
+
+I recently conducted an experiment testing the limits of this general-purpose segmentation model. I cloned the official Swin Transformer + UPerNet model (pre-trained on the ground-level ADE20K dataset) and tested it against something it wasn't trained for: **top-down aerial drone imagery**. 
+
+The results were fascinating and highlighted the challenges of domain shift in Computer Vision:
+
+- ✅ **The Good**: Despite zero training on aerial data, the model perfectly isolated water bodies and accurately detected vegetation/plants from a top-down perspective.
+- ❌ **The Limitations**: As expected from a ground-level dataset, it struggled to differentiate between various hardscapes (wood decking vs. stone tiles vs. gravel), classifying them all under a massive "pavement/floor" umbrella. 
+
+### Future Research Direction 🧠
+This experiment perfectly highlights the challenge of domain shift in Computer Vision. My next goal and research direction is to fine-tune this Swin backbone on dedicated aerial datasets (like ISPRS Potsdam/Vaihingen, LoveDA, or iSAID) to achieve pixel-perfect mapping for complex terrains and materials.
 
 ## Usage (Google Colab)
 
